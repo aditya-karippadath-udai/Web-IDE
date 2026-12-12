@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 460" width="100%" height="460" role="img" aria-label="PyLite IDE Architecture and Execution Pipeline">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="100%" stop-color="#0F172A" />
+    </linearGradient>
+    <filter id="nodeGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes flowDash {
+      to { stroke-dashoffset: -36; }
+    }
+    .pipe {
+      stroke-dasharray: 6 6;
+      animation: flowDash 2.2s linear infinite;
+    }
+  </style>
+
+  <rect width="1040" height="460" rx="14" fill="url(#archBg)" stroke="#1E293B" stroke-width="1.5" />
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'Segoe UI', Inter, sans-serif" font-size="16" font-weight="700" fill="#F8FAFC">
+    Architecture &amp; Offline Execution Pipeline
+  </text>
+  <text x="32" y="58" font-family="'Segoe UI', Inter, sans-serif" font-size="12" fill="#94A3B8">
+    Zero-server Manifest V3 Extension • Isolated Pyodide WebAssembly Worker • IndexedDB + Chrome Storage Sync
+  </text>
+
+  <!-- Connection Paths -->
+  <path id="p1" d="M 248 165 H 294" stroke="#38BDF8" stroke-width="2" class="pipe" fill="none" />
+  <path id="p2" d="M 498 165 H 544" stroke="#818CF8" stroke-width="2" class="pipe" fill="none" />
+  <path id="p3" d="M 748 165 H 794" stroke="#34D399" stroke-width="2" class="pipe" fill="none" />
+  <path id="p4" d="M 896 320 V 390 H 396 V 320" stroke="#FBBF24" stroke-width="2" class="pipe" fill="none" />
+
+  <!-- Animated Data Pulses -->
+  <circle r="4" fill="#38BDF8" filter="url(#nodeGlow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#p1" /></animateMotion>
+  </circle>
+  <circle r="4" fill="#818CF8" filter="url(#nodeGlow)">
+    <animateMotion dur="2.2s" begin="0.5s" repeatCount="indefinite"><mpath href="#p2" /></animateMotion>
+  </circle>
+  <circle r="4" fill="#34D399" filter="url(#nodeGlow)">
+    <animateMotion dur="2.2s" begin="1s" repeatCount="indefinite"><mpath href="#p3" /></animateMotion>
+  </circle>
+  <circle r="4" fill="#FBBF24" filter="url(#nodeGlow)">
+    <animateMotion dur="3.5s" repeatCount="indefinite"><mpath href="#p4" /></animateMotion>
+  </circle>
+
+  <!-- Column 1: Browser Extension Layer -->
+  <g transform="translate(32, 86)">
+    <rect width="216" height="236" rx="12" fill="#111827" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect width="216" height="34" rx="12" fill="#0C4A6E" fill-opacity="0.45" />
+    <text x="108" y="22" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#7DD3FC">1. Extension Shell (MV3)</text>
+
+    <rect x="14" y="48" width="188" height="38" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="65" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">manifest.json</text>
+    <text x="26" y="79" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Chrome / Firefox / Edge</text>
+
+    <rect x="14" y="96" width="188" height="38" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="113" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">popup.html (380×580)</text>
+    <text x="26" y="127" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Quick Launch &amp; Storage Card</text>
+
+    <rect x="14" y="144" width="188" height="38" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="161" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">background.ts</text>
+    <text x="26" y="175" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Context Menus &amp; Msg Router</text>
+
+    <rect x="14" y="192" width="188" height="32" rx="7" fill="#0F172A" stroke="#1E293B" />
+    <text x="108" y="212" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#38BDF8">storageService + messageService</text>
+  </g>
+
+  <!-- Column 2: React Workbench & Zustand -->
+  <g transform="translate(294, 86)">
+    <rect width="204" height="236" rx="12" fill="#111827" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect width="204" height="34" rx="12" fill="#312E81" fill-opacity="0.5" />
+    <text x="102" y="22" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#C7D2FE">2. React IDE Workbench</text>
+
+    <rect x="14" y="48" width="176" height="38" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="65" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">MonacoEditor.tsx</text>
+    <text x="26" y="79" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Jump-to-Line &amp; 12 Themes</text>
+
+    <rect x="14" y="96" width="176" height="38" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="113" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">Explorer &amp; Search</text>
+    <text x="26" y="127" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Per-File Run &amp; Regex Replace</text>
+
+    <rect x="14" y="144" width="176" height="38" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="161" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">Terminal &amp; Output</text>
+    <text x="26" y="175" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">python / pip / ls / cat / help</text>
+
+    <rect x="14" y="192" width="176" height="32" rx="7" fill="#0F172A" stroke="#1E293B" />
+    <text x="102" y="212" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#A5B4FC">useIDEStore (Zustand)</text>
+  </g>
+
+  <!-- Column 3: Virtual Filesystem & Persistence -->
+  <g transform="translate(544, 86)">
+    <rect width="204" height="236" rx="12" fill="#111827" stroke="#34D399" stroke-opacity="0.45" stroke-width="1.5" />
+    <rect width="204" height="34" rx="12" fill="#064E3B" fill-opacity="0.5" />
+    <text x="102" y="22" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#A7F3D0">3. VFS &amp; Offline Storage</text>
+
+    <rect x="14" y="48" width="176" height="48" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="68" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">Filesystem.ts</text>
+    <text x="26" y="84" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Maps Tree → /workspace MEMFS</text>
+
+    <rect x="14" y="106" width="176" height="48" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="126" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">Dexie IndexedDB +</text>
+    <text x="26" y="142" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">chrome.storage.local Sync</text>
+
+    <rect x="14" y="164" width="176" height="60" rx="7" fill="#0F172A" stroke="#1E293B" />
+    <text x="26" y="185" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#34D399">ExportImportDialog</text>
+    <text x="26" y="202" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Validated JSON Workspace</text>
+    <text x="26" y="215" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Backup &amp; Restore</text>
+  </g>
+
+  <!-- Column 4: Pyodide Web Worker -->
+  <g transform="translate(794, 86)">
+    <rect width="214" height="236" rx="12" fill="#111827" stroke="#FBBF24" stroke-opacity="0.5" stroke-width="1.5" />
+    <rect width="214" height="34" rx="12" fill="#78350F" fill-opacity="0.55" />
+    <text x="107" y="22" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FDE68A">4. Pyodide Web Worker</text>
+
+    <rect x="14" y="48" width="186" height="48" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="68" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">PythonWorker.ts</text>
+    <text x="26" y="84" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Non-blocking Off-Main-Thread</text>
+
+    <rect x="14" y="106" width="186" height="48" rx="7" fill="#1E293B" stroke="#334155" />
+    <text x="26" y="126" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#E2E8F0">Pyodide v0.25.1 Wasm</text>
+    <text x="26" y="142" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">Python 3.11 + Multi-file Import</text>
+
+    <rect x="14" y="164" width="186" height="60" rx="7" fill="#0F172A" stroke="#1E293B" />
+    <text x="26" y="185" font-family="ui-monospace, monospace" font-size="11" font-weight="700" fill="#FBBF24">PackageManager.ts</text>
+    <text x="26" y="202" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">micropip Package Installer</text>
+    <text x="26" y="215" font-family="'Segoe UI', sans-serif" font-size="10" fill="#94A3B8">stdout / stderr / Heap Telemetry</text>
+  </g>
+
+  <!-- Return Feedback Label -->
+  <rect x="505" y="376" width="290" height="28" rx="14" fill="#1E293B" stroke="#FBBF24" stroke-opacity="0.4" />
+  <text x="650" y="394" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#FDE68A">
+    stdout • stderr • exitCode • timing → UI &amp; Toasts
+  </text>
+</svg>

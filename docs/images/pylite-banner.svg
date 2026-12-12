@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="100%" height="300" role="img" aria-label="PyLite IDE Banner">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#090D16" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#0B1324" />
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="50%" stop-color="#818CF8" />
+      <stop offset="100%" stop-color="#34D399" />
+    </linearGradient>
+    <linearGradient id="pyBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8" />
+      <stop offset="100%" stop-color="#0284C7" />
+    </linearGradient>
+    <linearGradient id="pyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1E293B" stroke-width="0.7" opacity="0.55" />
+    </pattern>
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; r: 4.5; }
+      50% { opacity: 0.45; r: 6; }
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .float-icon { animation: floatSlow 4.5s ease-in-out infinite; }
+    .pulse-dot { animation: pulseDot 2s ease-in-out infinite; }
+    .flow-line { stroke-dasharray: 6 6; animation: dashFlow 3s linear infinite; }
+  </style>
+
+  <!-- Background & Grid -->
+  <rect width="1200" height="300" rx="18" fill="url(#bgGrad)" />
+  <rect width="1200" height="300" rx="18" fill="url(#grid)" />
+
+  <!-- Subtle Glow Orbs -->
+  <circle cx="190" cy="150" r="130" fill="#0EA5E9" opacity="0.09" />
+  <circle cx="980" cy="120" r="150" fill="#6366F1" opacity="0.08" />
+
+  <!-- Border -->
+  <rect x="1" y="1" width="1198" height="298" rx="17" fill="none" stroke="#1E293B" stroke-width="2" />
+  <rect x="0" y="0" width="1200" height="3" rx="1.5" fill="url(#accentGrad)" />
+
+  <!-- Animated Circuit Lines -->
+  <path d="M 270 150 H 345" stroke="#38BDF8" stroke-width="1.5" opacity="0.35" class="flow-line" />
+  <path d="M 860 95 H 1120" stroke="#818CF8" stroke-width="1.2" opacity="0.25" class="flow-line" />
+  <path d="M 860 205 H 1120" stroke="#34D399" stroke-width="1.2" opacity="0.25" class="flow-line" />
+
+  <!-- Floating Emblem -->
+  <g class="float-icon" transform="translate(95, 70)">
+    <rect x="0" y="0" width="160" height="160" rx="28" fill="#0F172A" stroke="#334155" stroke-width="2" />
+    <rect x="8" y="8" width="144" height="144" rx="22" fill="#0B1120" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="1" />
+    <!-- Stylized Python + Code Brackets -->
+    <path d="M 80 34 C 58 34 60 44 60 44 L 60 56 L 81 56 L 81 60 L 49 60 C 49 60 35 58 35 80 C 35 102 47 100 47 100 L 55 100 L 55 89 C 55 89 54 76 68 76 L 91 76 C 91 76 104 76 104 63 L 104 46 C 104 46 106 34 80 34 Z M 67 42 A 4 4 0 1 1 67 50 A 4 4 0 1 1 67 42 Z" fill="url(#pyBlue)" filter="url(#glow)" />
+    <path d="M 80 126 C 102 126 100 116 100 116 L 100 104 L 79 104 L 79 100 L 111 100 C 111 100 125 102 125 80 C 125 58 113 60 113 60 L 105 60 L 105 71 C 105 71 106 84 92 84 L 69 84 C 69 84 56 84 56 97 L 56 114 C 56 114 54 126 80 126 Z M 93 118 A 4 4 0 1 1 93 110 A 4 4 0 1 1 93 118 Z" fill="url(#pyGold)" />
+  </g>
+
+  <!-- Title & Subtitle -->
+  <g transform="translate(305, 86)">
+    <!-- Live Status Pill -->
+    <rect x="0" y="-26" width="310" height="26" rx="13" fill="#064E3B" fill-opacity="0.55" stroke="#10B981" stroke-opacity="0.45" stroke-width="1" />
+    <circle cx="16" cy="-13" r="4.5" fill="#34D399" class="pulse-dot" />
+    <text x="30" y="-9" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#A7F3D0" letter-spacing="0.4">
+      PYODIDE 3.11 WASM • 100% OFFLINE MV3
+    </text>
+
+    <text x="0" y="42" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="52" font-weight="800" fill="#F8FAFC" letter-spacing="-1">
+      PyLite <tspan fill="url(#accentGrad)">IDE</tspan>
+    </text>
+    <text x="2" y="76" font-family="'Segoe UI', Inter, system-ui, sans-serif" font-size="17" font-weight="400" fill="#94A3B8">
+      A lightweight, VS Code-inspired offline Python IDE running natively inside your browser.
+    </text>
+
+    <!-- Tech Stack Badges -->
+    <g transform="translate(0, 102)">
+      <rect x="0" y="0" width="118" height="28" rx="6" fill="#1E293B" stroke="#334155" />
+      <text x="59" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#38BDF8">Monaco Editor</text>
+
+      <rect x="128" y="0" width="124" height="28" rx="6" fill="#1E293B" stroke="#334155" />
+      <text x="190" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#818CF8">Pyodide Worker</text>
+
+      <rect x="262" y="0" width="134" height="28" rx="6" fill="#1E293B" stroke="#334155" />
+      <text x="329" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#34D399">IndexedDB + VFS</text>
+
+      <rect x="406" y="0" width="136" height="28" rx="6" fill="#1E293B" stroke="#334155" />
+      <text x="474" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#FBBF24">Chrome / Firefox</text>
+    </g>
+  </g>
+
+  <!-- Right Live Telemetry Widget -->
+  <g transform="translate(910, 62)">
+    <rect x="0" y="0" width="245" height="176" rx="12" fill="#0B1120" stroke="#1E293B" stroke-width="1.5" />
+    <text x="16" y="26" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="700" fill="#64748B">RUNTIME TELEMETRY</text>
+    <line x1="16" y1="36" x2="229" y2="36" stroke="#1E293B" />
+
+    <text x="16" y="60" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94A3B8">Engine:</text>
+    <text x="229" y="60" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#38BDF8">Wasm v0.25.1</text>
+
+    <text x="16" y="88" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94A3B8">Python:</text>
+    <text x="229" y="88" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#34D399">3.11.8</text>
+
+    <text x="16" y="116" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94A3B8">Thread:</text>
+    <text x="229" y="116" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#A78BFA">Web Worker</text>
+
+    <text x="16" y="144" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#94A3B8">Themes:</text>
+    <text x="229" y="144" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="700" fill="#FBBF24">12 Built-in</text>
+
+    <rect x="16" y="156" width="213" height="6" rx="3" fill="#1E293B" />
+    <rect x="16" y="156" width="160" height="6" rx="3" fill="url(#accentGrad)">
+      <animate attributeName="width" values="90;190;140;195;90" dur="6s" repeatCount="indefinite" />
+    </rect>
+  </g>
+</svg>
